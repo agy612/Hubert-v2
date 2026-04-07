@@ -1,0 +1,13 @@
+column_name,data_type,constraints,default_value,description
+id,BIGINT,PK AUTO_INCREMENT,,급여 ID
+hospital_id,BIGINT,FK NOT NULL,,병원 ID (hospitals.id)
+staff_id,BIGINT,FK NOT NULL,,직원 ID (staff.id)
+salary_month,DATE,NOT NULL,,급여 월 (YYYY-MM-01 형식)
+base_salary,DECIMAL(12,2),NOT NULL,,기본급
+bonus,DECIMAL(12,2),NOT NULL,0,상여금
+deduction,DECIMAL(12,2),NOT NULL,0,공제액
+net_salary,DECIMAL(12,2),NOT NULL,,실수령액
+paid_at,TIMESTAMP,NULL,,지급일
+memo,TEXT,NULL,,메모
+created_at,TIMESTAMP,NOT NULL,NOW(),생성일시
+updated_at,TIMESTAMP,NOT NULL,NOW(),수정일시 (자동 업데이트)

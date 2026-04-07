@@ -1,0 +1,17 @@
+column_name,data_type,constraints,default_value,description
+id,BIGINT,PK AUTO_INCREMENT,,마감 ID
+hospital_id,BIGINT,FK NOT NULL,,병원 ID (hospitals.id)
+closing_date,DATE,NOT NULL,,마감 날짜
+status,ENUM,NOT NULL,PENDING,상태 (PENDING/UPLOADED/COMPLETED/ON_HOLD)
+total_revenue,DECIMAL(15,2),NOT NULL,,총 매출
+cash_revenue,DECIMAL(15,2),NOT NULL,,현금 매출
+card_revenue,DECIMAL(15,2),NOT NULL,,카드 매출
+insurance_revenue,DECIMAL(15,2),NOT NULL,,보험 매출
+total_patients,INT,NOT NULL,,총 환자 수
+new_patients,INT,NOT NULL,,신환 수
+returning_patients,INT,NOT NULL,,재진 수
+memo,TEXT,NULL,,메모
+uploaded_by,BIGINT,NULL,,업로드한 사용자 ID
+completed_at,TIMESTAMP,NULL,,마감 완료 시간
+created_at,TIMESTAMP,NOT NULL,NOW(),생성일시
+updated_at,TIMESTAMP,NOT NULL,NOW(),수정일시 (자동 업데이트)

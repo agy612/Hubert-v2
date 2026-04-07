@@ -1,0 +1,30 @@
+table_name,index_name,index_type,columns,description
+hospitals,PRIMARY,PRIMARY KEY,id,병원 ID 기본키
+hospitals,idx_hospitals_code,UNIQUE,code,병원 코드 유니크
+users,PRIMARY,PRIMARY KEY,id,사용자 ID 기본키
+users,idx_users_hospital_username,UNIQUE,"hospital_id, username",병원별 사용자명 유니크
+users,idx_users_hospital_role,INDEX,"hospital_id, role",병원별 역할 조회
+daily_closing,PRIMARY,PRIMARY KEY,id,마감 ID 기본키
+daily_closing,idx_closing_hospital_date,UNIQUE,"hospital_id, closing_date",병원별 마감 날짜 유니크
+daily_closing,idx_closing_hospital_date_desc,INDEX,"hospital_id, closing_date DESC",병원별 최근 마감 조회
+daily_closing,idx_closing_hospital_status,INDEX,"hospital_id, status",병원별 상태 조회
+daily_closing_details,PRIMARY,PRIMARY KEY,id,상세 ID 기본키
+daily_closing_details,idx_details_hospital_treatment,INDEX,"hospital_id, treatment_date",병원별 진료일 조회
+daily_closing_details,idx_details_closing_id,INDEX,daily_closing_id,일일마감별 상세 조회
+daily_closing_details,idx_details_patient_id,INDEX,patient_id,환자별 상세 조회
+patients,PRIMARY,PRIMARY KEY,id,환자 ID 기본키
+patients,idx_patients_hospital_chart,UNIQUE,"hospital_id, chart_no",병원별 차트번호 유니크
+patients,idx_patients_hospital_name,INDEX,"hospital_id, name",병원별 환자명 조회
+patients,idx_patients_hospital_visit,INDEX,"hospital_id, last_visit_date DESC",병원별 최근 내원 조회
+staff,PRIMARY,PRIMARY KEY,id,직원 ID 기본키
+staff,idx_staff_hospital_active,INDEX,"hospital_id, is_active",병원별 재직 여부 조회
+staff,idx_staff_hospital_dept,INDEX,"hospital_id, department",병원별 부서 조회
+treatment_records,PRIMARY,PRIMARY KEY,id,진료 기록 ID 기본키
+treatment_records,idx_treatment_hospital_date,INDEX,"hospital_id, treatment_date",병원별 진료일 조회
+treatment_records,idx_treatment_patient_id,INDEX,patient_id,환자별 진료 기록 조회
+staff_salaries,PRIMARY,PRIMARY KEY,id,급여 ID 기본키
+staff_salaries,idx_salaries_staff_month,UNIQUE,"staff_id, salary_month",직원별 급여 월 유니크
+staff_salaries,idx_salaries_hospital_month,INDEX,"hospital_id, salary_month DESC",병원별 급여 월 조회
+excel_column_mappings,PRIMARY,PRIMARY KEY,id,매핑 ID 기본키
+excel_column_mappings,idx_mappings_hospital_file_col,UNIQUE,"hospital_id, file_type, source_column",병원별 파일별 컬럼 유니크
+excel_column_mappings,idx_mappings_hospital_file,INDEX,"hospital_id, file_type",병원별 파일 조회

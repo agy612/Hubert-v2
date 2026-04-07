@@ -1,0 +1,9 @@
+column_name,data_type,constraints,default_value,description
+id,BIGINT,PK AUTO_INCREMENT,,매핑 ID
+hospital_id,BIGINT,FK NOT NULL,,병원 ID (hospitals.id)
+file_type,VARCHAR(50),NOT NULL,,파일 종류 (일일통계환자현황/일별수입통계_요약 등)
+source_column,VARCHAR(100),NOT NULL,,엑셀 원본 컬럼명
+target_field,VARCHAR(100),NOT NULL,,Prisma 모델 필드명
+is_required,BOOLEAN,NOT NULL,FALSE,필수 컬럼 여부
+created_at,TIMESTAMP,NOT NULL,NOW(),생성일시
+updated_at,TIMESTAMP,NOT NULL,NOW(),수정일시 (자동 업데이트)

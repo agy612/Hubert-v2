@@ -1,0 +1,11 @@
+column_name,data_type,constraints,default_value,description
+id,BIGINT,PK AUTO_INCREMENT,,사용자 ID
+hospital_id,BIGINT,FK NOT NULL,,병원 ID (hospitals.id)
+username,VARCHAR(50),NOT NULL,,사용자명 (로그인 ID)
+password,VARCHAR(255),NOT NULL,,비밀번호 (bcrypt hash)
+name,VARCHAR(50),NOT NULL,,이름
+role,ENUM,NOT NULL,,역할 (DESK/MANAGER/CEO)
+is_active,BOOLEAN,NOT NULL,TRUE,활성화 여부
+last_login,TIMESTAMP,NULL,,마지막 로그인
+created_at,TIMESTAMP,NOT NULL,NOW(),생성일시
+updated_at,TIMESTAMP,NOT NULL,NOW(),수정일시 (자동 업데이트)

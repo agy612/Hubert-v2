@@ -1,0 +1,13 @@
+constraint_name,table_name,column_name,referenced_table,referenced_column,on_delete,on_update,description
+fk_users_hospital,users,hospital_id,hospitals,id,CASCADE,CASCADE,사용자 -> 병원
+fk_daily_closing_hospital,daily_closing,hospital_id,hospitals,id,CASCADE,CASCADE,일일마감 -> 병원
+fk_daily_closing_details_closing,daily_closing_details,daily_closing_id,daily_closing,id,CASCADE,CASCADE,마감상세 -> 일일마감
+fk_daily_closing_details_hospital,daily_closing_details,hospital_id,hospitals,id,CASCADE,CASCADE,마감상세 -> 병원
+fk_daily_closing_details_patient,daily_closing_details,patient_id,patients,id,SET NULL,CASCADE,마감상세 -> 환자 (선택)
+fk_patients_hospital,patients,hospital_id,hospitals,id,CASCADE,CASCADE,환자 -> 병원
+fk_staff_hospital,staff,hospital_id,hospitals,id,CASCADE,CASCADE,직원 -> 병원
+fk_treatment_records_hospital,treatment_records,hospital_id,hospitals,id,CASCADE,CASCADE,진료기록 -> 병원 (Phase 2)
+fk_treatment_records_patient,treatment_records,patient_id,patients,id,CASCADE,CASCADE,진료기록 -> 환자
+fk_staff_salaries_hospital,staff_salaries,hospital_id,hospitals,id,CASCADE,CASCADE,급여 -> 병원 (Phase 2)
+fk_staff_salaries_staff,staff_salaries,staff_id,staff,id,CASCADE,CASCADE,급여 -> 직원
+fk_excel_mappings_hospital,excel_column_mappings,hospital_id,hospitals,id,CASCADE,CASCADE,엑셀매핑 -> 병원

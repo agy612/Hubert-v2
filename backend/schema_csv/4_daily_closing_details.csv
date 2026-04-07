@@ -1,0 +1,14 @@
+column_name,data_type,constraints,default_value,description
+id,BIGINT,PK AUTO_INCREMENT,,상세 ID
+daily_closing_id,BIGINT,FK NOT NULL,,일일마감 ID (daily_closing.id)
+hospital_id,BIGINT,FK NOT NULL,,병원 ID (hospitals.id)
+patient_id,BIGINT,FK NULL,,환자 마스터 ID (patients.id) - 선택
+patient_chart_no,VARCHAR(20),NOT NULL,,차트번호
+patient_name,VARCHAR(50),NOT NULL,,환자명
+treatment_date,DATE,NOT NULL,,진료일
+is_new_patient,BOOLEAN,NOT NULL,,신환 여부
+total_amount,DECIMAL(10,2),NOT NULL,,총 수납액
+cash_amount,DECIMAL(10,2),NOT NULL,0,현금 수납
+card_amount,DECIMAL(10,2),NOT NULL,0,카드 수납
+insurance_amount,DECIMAL(10,2),NOT NULL,0,보험 수납
+created_at,TIMESTAMP,NOT NULL,NOW(),생성일시

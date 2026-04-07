@@ -1,0 +1,13 @@
+column_name,data_type,constraints,default_value,description
+id,BIGINT,PK AUTO_INCREMENT,,기록 ID
+hospital_id,BIGINT,FK NOT NULL,,병원 ID (hospitals.id)
+patient_id,BIGINT,FK NOT NULL,,환자 ID (patients.id)
+treatment_date,DATE,NOT NULL,,진료일
+treatment_type,VARCHAR(50),NULL,,진료 유형 (Phase 2 파싱 필요)
+doctor_name,VARCHAR(50),NULL,,담당 의사 (Phase 2 파싱 필요)
+injection_count,INT,NOT NULL,0,주사 횟수
+injection_type,VARCHAR(50),NULL,,주사 종류
+amount,DECIMAL(10,2),NOT NULL,,진료비
+memo,TEXT,NULL,,메모
+created_at,TIMESTAMP,NOT NULL,NOW(),생성일시
+updated_at,TIMESTAMP,NOT NULL,NOW(),수정일시 (자동 업데이트)

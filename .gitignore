@@ -1,0 +1,55 @@
+# 운영체제
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 환경 변수 및 비밀 정보
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+secrets.*
+
+# 로그
+*.log
+logs/
+
+# 의존성 (추후 추가)
+node_modules/
+vendor/
+__pycache__/
+*.pyc
+
+# 빌드 결과물 (추후 추가)
+dist/
+build/
+*.exe
+*.dll
+*.so
+
+# 데이터베이스
+*.sqlite
+*.db
+
+# 임시 파일
+tmp/
+temp/
+*.tmp
+
+# 백업 파일
+*.bak
+*.backup
+
+# 엑셀 임시 파일
+~$*.xlsx
+~$*.xls
+
+# Claude 메모리 (개인 설정)
+.claude/memory/

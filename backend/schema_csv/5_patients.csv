@@ -1,0 +1,15 @@
+column_name,data_type,constraints,default_value,description
+id,BIGINT,PK AUTO_INCREMENT,,환자 ID
+hospital_id,BIGINT,FK NOT NULL,,병원 ID (hospitals.id)
+chart_no,VARCHAR(20),NOT NULL,,차트번호 (병원 내 고유)
+name,VARCHAR(50),NOT NULL,,환자명
+birth_date,DATE,NULL,,생년월일
+gender,VARCHAR(10),NULL,,성별
+phone,VARCHAR(20),NULL,,연락처
+first_visit_date,DATE,NULL,,첫 내원일
+last_visit_date,DATE,NULL,,최근 내원일
+visit_count,INT,NOT NULL,0,총 내원 횟수
+memo,TEXT,NULL,,메모
+is_active,BOOLEAN,NOT NULL,TRUE,활성화 여부
+created_at,TIMESTAMP,NOT NULL,NOW(),생성일시
+updated_at,TIMESTAMP,NOT NULL,NOW(),수정일시 (자동 업데이트)

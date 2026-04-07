@@ -1,0 +1,102 @@
+{
+  "$schema": "https://schemas.anthropic.com/claude-code/permissions-v1.json",
+  "version": "1.0.0",
+  "description": "Local permissions configuration for cringpro2026 project",
+
+  "autoApprove": {
+    "bash": {
+      "enabled": true,
+      "allowedCommands": [
+        "git status",
+        "git diff",
+        "git log",
+        "git branch",
+        "gradle build",
+        "gradle clean",
+        "./gradlew assembleDebug",
+        "./gradlew assembleRelease",
+        "adb devices",
+        "adb logcat"
+      ],
+      "blockedCommands": [
+        "rm -rf /",
+        "sudo",
+        "git push --force",
+        "git reset --hard"
+      ]
+    },
+    "fileOperations": {
+      "read": {
+        "enabled": true,
+        "allowedPaths": [
+          "app/src/**",
+          "blesdk_2301/src/**",
+          "hellochartslibrary/src/**",
+          "*.gradle",
+          "*.xml",
+          "*.md",
+          "*.json"
+        ],
+        "blockedPaths": [
+          "local.properties",
+          "*.keystore",
+          "*.jks",
+          "gradle.properties"
+        ]
+      },
+      "write": {
+        "enabled": true,
+        "allowedPaths": [
+          "app/src/**/*.java",
+          "app/src/**/*.xml",
+          "*.md",
+          "*.gradle"
+        ],
+        "requireConfirmation": [
+          "AndroidManifest.xml",
+          "build.gradle",
+          "settings.gradle"
+        ]
+      }
+    }
+  },
+
+  "restrictions": {
+    "networkAccess": {
+      "allowedHosts": [
+        "github.com",
+        "maven.google.com",
+        "jcenter.bintray.com",
+        "222.110.200.191"
+      ],
+      "blockedHosts": []
+    },
+    "sensitiveOperations": {
+      "requireConfirmation": [
+        "delete file",
+        "modify gradle files",
+        "change git configuration",
+        "install packages",
+        "modify permissions in AndroidManifest.xml"
+      ]
+    }
+  },
+
+  "projectSpecific": {
+    "android": {
+      "minSdkVersion": 22,
+      "targetSdkVersion": 33,
+      "compileSdkVersion": 33
+    },
+    "buildTools": {
+      "gradle": "7.4.2",
+      "javaVersion": "1.8"
+    }
+  },
+
+  "notes": [
+    "This file is for local development only",
+    "Do not commit this file to version control",
+    "Modify according to your security requirements"
+  ]
+}
